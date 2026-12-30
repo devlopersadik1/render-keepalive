@@ -1,0 +1,17 @@
+name: Keep Render Bot Awake
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Ping Render every 5 minutes for ~5h55m
+        run: |
+          end=$((SECONDS + 21300))
+          while [ $SECONDS -lt $end ]; do
+            curl -fsS -m 30 "https://tg-link-bypasser-7mh5.onrender.com/" > /dev/null || true
+            sleep 300
+          done
